@@ -4854,7 +4854,10 @@ function importConditions(currentLoop) {
     };
 }
 
+let quitStarted = false;
 async function quitPsychoJS(message, isCompleted) {
+  if (quitStarted) return Scheduler.Event.QUIT;
+  quitStarted = true;
   // Check for and save orphaned data
   if (!psychoJS.experiment.isEntryEmpty()) {
     psychoJS.experiment.nextEntry();
@@ -4880,35 +4883,7 @@ async function quitPsychoJS(message, isCompleted) {
   
   psychoJS.experiment.addData("completed", isCompleted ? 1 : 0);
   psychoJS.experiment.nextEntry();
-  // Save data to CSV before closing
-  const data = psychoJS.experiment._trialsData;
-  if (data && data.length > 0) {
-    const headers = [...new Set(data.flatMap(row=>Object.keys(row)))];
-    const escapeCSV = v => v == null ? '' : '"'+String(v).replace(/"/g,'""')+'"';
-    const csvContent = '\uFEFF'+[headers.map(escapeCSV).join(','), ...data.map(row=>headers.map(h=>escapeCSV(row[h])).join(','))].join('\r\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const filename = `${expInfo["participant"]}_${expName}_${expInfo["date"]}.csv`;
-
-    // Safari兼容的下载方式
-    if (navigator.userAgent.indexOf('Safari') !== -1 && navigator.userAgent.indexOf('Chrome') === -1) {
-      // Safari: 使用window.open
-      window.open(url, '_blank');
-      alert('实验结束！\n\n请保存下载的CSV文件，这是您的实验数据。\n如果未自动下载，请检查"下载"文件夹。');
-    } else {
-      // Chrome/Edge/Firefox: 正常使用a标签下载
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', filename);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    // 延迟释放URL，确保下载开始
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-  }
-
+  // PsychoJS quit saves the committed data once; no separate manual CSV download.
   psychoJS.window.close();
   psychoJS.quit({message: message, isCompleted: isCompleted});
 
