@@ -4969,9 +4969,33 @@ function overlayForm(title, fields, validate, save) {
     for(const f of fields){const label=document.createElement('label');label.textContent=f.text+' ';const el=document.createElement(f.options?'select':'textarea');el.name=f.name;el.required=true;if(f.options){el.add(new Option('请选择',''));for(const v of f.options)el.add(new Option(v,v));}label.append(el);panel.append(label);}
     const msg=document.createElement('p');msg.style.color='red';panel.append(msg);const btn=document.createElement('button');btn.textContent='提交并继续';panel.append(btn);
     overlayState={panel,done:false,attempts:0};
-    panel.onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(panel));overlayState.attempts++;if(!validate(values)){msg.textContent='请重新阅读：A池自己+2，其他人不变；B池自己和每位A小区其他成员+1，B小区不变；C池自己和每位A小区其他成员+1，每位B小区成员−1。';return;}save(values,overlayState.attempts);overlayState.done=true;};document.body.append(panel);
+    const state = overlayState;
+    btn.type = 'button';
+    function submitAnswers() {
+      if (state.done) return;
+      const values = Object.fromEntries(new FormData(panel));
+      if (fields.some(f => !String(values[f.name] ?? '').trim())) {
+        msg.textContent = '请完成所有题目后再提交。'; return;
+      }
+      state.attempts++;
+      if (!validate(values)) {
+        msg.textContent = '答案有误，请重新阅读：A池自己+2，其他人不变；B池自己和每位A小区其他成员+1，B小区不变；C池自己和每位A小区其他成员+1，每位B小区成员−1。修改答案后请再次提交。';
+        return;
+      }
+      save(values,state.attempts);
+      state.done = true;
+      btn.disabled = true;
+    }
+    btn.addEventListener('click', submitAnswers);
+    panel.addEventListener('submit', e => {e.preventDefault(); submitAnswers();});
+    panel.addEventListener('change', () => { if (!state.done) msg.textContent = ''; });
+    document.body.append(panel);
     panel.tabIndex=0; panel.focus();
-    panel.addEventListener('keydown', e=>{if(e.code==='Space' && !e.repeat && !['TEXTAREA','INPUT','SELECT','BUTTON'].includes(e.target.tagName)){e.preventDefault();panel.requestSubmit();}});
+    panel.addEventListener('keydown', e=>{
+      if(e.code==='Space' && !e.repeat && !['TEXTAREA','INPUT','SELECT','BUTTON'].includes(e.target.tagName)){
+        e.preventDefault(); e.stopPropagation(); submitAnswers();
+      }
+    });
   }
   if(!overlayState.done)return Scheduler.Event.FLIP_REPEAT;
   overlayState.panel.remove();overlayState=null;return Scheduler.Event.NEXT;
