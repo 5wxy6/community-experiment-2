@@ -136,7 +136,7 @@ const psychoJS = new PsychoJS({
 // open window:
 psychoJS.openWindow({
   fullscr: false,
-  color: new util.Color([0.70,0.70,0.70]),
+  color: new util.Color('#ffffff'),
   units: 'height',
   waitBlanking: true,
   backgroundImage: '',
@@ -265,13 +265,13 @@ async function experimentInit() {
   text_5 = new visual.TextStim({
     win: psychoJS.window,
     text: '欢迎参加我们的社区互动实验\n\n你将处于一个未来社区中，社区里共有A、B、C三个小区。\n这是一个旨在通过数字化手段实现资源共享的现代化社区。\n在这里，所有的公共设施——包括绿地、健身房以及电力资源，\n都由社区内的居民共同管理与维护。\n您将作为某一小区的居民，在本次活动中完成几个社区任务。\n准备好后按空格键继续。\n如有问题请联系实验人员。',
-    font: 'STHeiti',
-    pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.4, ori: 0.0,
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
-    lineSpacing: 1.6, 
+    color: new util.Color('#26384b'),  opacity: undefined,
+    lineSpacing: 1.2, 
     depth: -1.0 
   });
   
@@ -281,13 +281,13 @@ async function experimentInit() {
   info_frame = new visual.Rect({
     win: psychoJS.window,
     name: 'info_frame',
-    width: 1.5, height: 0.65,
+    width: 1.14, height: 0.90,
     ori: 0.0,
     pos: [0, 0],
     draggable: false,
     anchor: 'center',
     lineWidth: 2.0,
-    lineColor: new util.Color('#888888'),
+    lineColor: new util.Color('#ffffff'),
     fillColor: undefined,
     colorSpace: 'rgb',
     opacity: undefined,
@@ -301,15 +301,15 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'instr_text',
     text: '【背景介绍】请仔细阅读\n\n按照社区规划，A小区与B小区共同使用社区共享充电站。\n\n随着新能源汽车普及，\n两小区新能源车数量快速增长，\n充电需求大致相当。\n而充电桩容量有限，\n该充电站共20个充电桩，\n不能完全满足两小区需求。\n物业决定征求成员意见来决定最终分配方案。\n\n注意：您被随机分配为A小区成员，\n您的决策将影响您个人、同小区成员及B小区成员的利益。\n\n了解后请按空格键继续',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0,
-    lineSpacing: 1.5
+    lineSpacing: 1.2
   });
   
   key_resp = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
@@ -321,28 +321,28 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'framing_text',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.25, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -2.0,
-    lineSpacing: 1.6
+    lineSpacing: 1.2
   });
   // 画框（大矩形边框）
   framing_frame = new visual.Rect({
     win: psychoJS.window,
     name: 'framing_frame',
-    width: 1.65, height: 0.72,
+    width: 1.14, height: 0.90,
     ori: 0.0,
     pos: [0, 0],
     draggable: false,
     anchor: 'center',
     lineWidth: 2.5,
-    lineColor: new util.Color('#555555'),
-    fillColor: new util.Color('#f5f5f5'),
+    lineColor: new util.Color('#ffffff'),
+    fillColor: undefined,
     colorSpace: 'rgb',
     opacity: undefined,
     depth: -1.0,
@@ -353,13 +353,13 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'framing_icon',
     text: '📢',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0.42], draggable: false, height: 0.055, wrapWidth: undefined, ori: 0.0,
+    pos: [0, 0.37], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'), opacity: undefined,
+    color: new util.Color('#26384b'), opacity: undefined,
     depth: -3.0,
   });
   // 底部提示文字
@@ -367,9 +367,9 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'framing_hint',
     text: '（读完后请按空格键继续）',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, -0.42], draggable: false, height: 0.028, wrapWidth: undefined, ori: 0.0,
+    pos: [0, -0.37], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
@@ -384,23 +384,23 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'framing_mc_text',
     text: '在刚才的投票任务中，你更关注什么？\n（1 = 个人得分/个人利益，7 = A小区整体利益）\n请拖动下方滑块，松手即记录',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0.15], draggable: false, height: 0.032, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0.15], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0,
-    lineSpacing: 1.5
+    lineSpacing: 1.2
   });
   framing_mc_slider = new visual.Slider({
     win: psychoJS.window, name: 'framing_mc_slider',
     startValue: undefined,
     size: [0.9, 0.08], pos: [0, (- 0.15)], ori: 0.0, units: psychoJS.window.units,
-    labels: ["1\n个人", "7\n团队"], fontSize: 0.03, ticks: [1, 2, 3, 4, 5, 6, 7],
+    labels: ["1\n个人", "7\n团队"], fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7],
     granularity: 1.0, style: ["RATING", "LABELS_45", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'), opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -6,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'), opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -6,
     flip: false,
   });
   
@@ -410,13 +410,13 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'svo_intro_text',
     text: '接下来您将回答一些问题\n\n请根据您自己的观点，评价每条陈述与您实际情况的符合程度。\n请选择最符合您真实想法的选项，没有对错之分。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择\n\n按空格键继续',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height', 
-    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.026,  wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0 
   });
   
@@ -434,11 +434,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'svo_text',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0.15], draggable: false, height: 0.04,  wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0.18], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0 
   });
   
@@ -446,11 +446,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'self_display',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: 1.2, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -2.0 
   });
   
@@ -458,11 +458,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'other_display',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, (- 0.1)], draggable: false, height: 0.04,  wrapWidth: 1.2, ori: 0.0,
+    pos: [0, (- 0.1)], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -3.0 
   });
   
@@ -470,11 +470,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'text_left',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height', 
-    pos: [(- 0.4), (- 0.2)], draggable: false, height: 0.04,  wrapWidth: 1.2, ori: 0.0,
+    pos: [(- 0.4), (- 0.2)], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -4.0 
   });
   
@@ -482,21 +482,21 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'text_right',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height', 
-    pos: [0.4, (- 0.2)], draggable: false, height: 0.04,  wrapWidth: 1.2, ori: 0.0,
+    pos: [0.4, (- 0.2)], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -5.0 
   });
   
   svo_slider = new visual.Slider({
     win: psychoJS.window, name: 'svo_slider',
     startValue: undefined,
-    size: [1.0, 0.08], pos: [0, (- 0.1)], ori: 0.0, units: psychoJS.window.units,
-    labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"], fontSize: 0.035, ticks: [1, 2, 3, 4, 5, 6, 7],
+    size: [1.0, 0.08], pos: [0, -0.1], ori: 0.0, units: psychoJS.window.units,
+    labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"], fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7],
     granularity: 1.0, style: ["RATING", "LABELS_45", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'), opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -6, 
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'), opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -6, 
     flip: false,
   });
   
@@ -510,11 +510,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'round_info_struggle',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0.43], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
+    pos: [0, 0.4], draggable: false, height: 0.033,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0 
   });
   
@@ -522,11 +522,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'warning_text_struggle',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, (- 0.22)], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
+    pos: [0, -0.23], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('red'),  opacity: undefined,
+    color: new util.Color('#9b3434'),  opacity: undefined,
     depth: -2.0 
   });
   
@@ -534,13 +534,13 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'quota_instruction',
     text: '【充电桩配额决策】\n\n社区充电站共有20个充电桩\n供A、B小区划分使用。\n\n请决定您希望A小区能拥有多少个充电桩。\n\n输入范围：0-20\n（0=没有，20=全部拥有）',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, 0.18], draggable: false, height: 0.03, wrapWidth: 1.2, ori: 0.0,
+    pos: [0, 0.13], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'), opacity: undefined,
+    color: new util.Color('#26384b'), opacity: undefined,
     depth: -3.0 
   });
   
@@ -549,14 +549,14 @@ async function experimentInit() {
     name: 'input_quota',
     text: '',
     placeholder: 'undefined',
-    font: 'STHeiti',
-    pos: [0, (- 0.25)], 
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [0, -0.15], 
     draggable: false,
-    letterHeight: 0.06,
+    letterHeight: 0.032,
     lineSpacing: 1.0,
-    size: [0.4, 0.1],  units: undefined, 
+    size: [0.28, 0.075],  units: undefined, 
     ori: 0.0,
-    color: 'red', colorSpace: 'rgb',
+    color: '#26384b', colorSpace: 'rgb',
    fillColor: 'white', borderColor: 'gray',
    languageStyle: 'LTR',
    bold: false, italic: false,
@@ -565,7 +565,7 @@ async function experimentInit() {
    alignment: 'center',
    overflow: 'visible',
    editable: true,
-   multiline: true,
+   multiline: false,
    anchor: 'center',
    depth: -4.0 
 });
@@ -574,11 +574,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'opponent_reminder_struggle',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, (- 0.32)], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
+    pos: [0, -0.3], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('red'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -5.0 
   });
   
@@ -586,21 +586,21 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'submit_btn_struggle',
     text: '提交',
-    font: 'STHeiti',
-    pos: [0, (- 0.42)],
-    size: [0.3, 0.08],
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [0, -0.4],
+    size: [0.30, 0.07],
     padding: null,
     anchor: 'center',
     ori: 0.0,
     units: psychoJS.window.units,
     color: 'white',
-    fillColor: 'darkgrey',
+    fillColor: '#3d536c',
     borderColor: null,
     colorSpace: 'rgb',
     borderWidth: 0.0,
     opacity: null,
     depth: -6,
-    letterHeight: 0.05,
+    letterHeight: 0.028,
     bold: true,
     italic: false,
   });
@@ -610,11 +610,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'score_preview',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, (- 0.15)], draggable: false, height: 0.035, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, (- 0.15)], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('yellow'), opacity: undefined,
+    color: new util.Color('#26384b'), opacity: undefined,
     depth: -6.5
   });
 
@@ -624,11 +624,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'feedback_display',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0
   });
   
@@ -640,13 +640,13 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'intro_text_emotion',
     text: '接下来，我们需要了解您在刚才互动后的真实感受。\n选项无好坏之分，请按真实感受填写。\n请根据接下来的题目要求，选择最符合您当前状态的选项。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择\n\n准备好了请按空格键开始。',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'), opacity: undefined, depth: -1.0
+    color: new util.Color('#26384b'), opacity: undefined, depth: -1.0
   });
   
   intro_key_emotion = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
@@ -657,252 +657,252 @@ async function experimentInit() {
   // Initialize 5 anger emotion text items (y positions: 0.35, 0.18, 0.01, -0.16, -0.33)
   emotion_text_anger_1 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_1',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.43], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -1.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.4], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -1.0
   });
   
   emotion_text_anger_2 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_2',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.26], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -2.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.22000000000000003], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -2.0
   });
   
   emotion_text_anger_3 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_3',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.09], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -3.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.040000000000000036], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -3.0
   });
   
   emotion_text_anger_4 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_4',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, (- 0.08)], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -4.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, -0.14], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -4.0
   });
   
   emotion_text_anger_5 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_5',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, (- 0.25)], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -5.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, -0.31999999999999995], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -5.0
   });
   
   // Initialize 5 solidarity emotion text items
   emotion_text_solid_1 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_1',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.43], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -6.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.4], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -6.0
   });
   
   emotion_text_solid_2 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_2',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.26], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -7.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.22000000000000003], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -7.0
   });
   
   emotion_text_solid_3 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_3',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.09], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -8.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.040000000000000036], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -8.0
   });
   
   emotion_text_solid_4 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_4',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, -0.08], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -9.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, -0.14], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -9.0
   });
   
   emotion_text_solid_5 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_5',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, - 0.25], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -10.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, -0.31999999999999995], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -10.0
   });
   
   // Initialize 5 anger sliders (below each text: y positions: 0.28, 0.11, -0.06, -0.23, -0.40)
   emotion_slider_anger_1 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_1', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.39], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.335], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -11.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -11.0, flip: false,
   });
   
   emotion_slider_anger_2 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_2', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.22], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.15500000000000003], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -12.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -12.0, flip: false,
   });
   
   emotion_slider_anger_3 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_3', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.05], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.024999999999999967], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -13.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -13.0, flip: false,
   });
   
   emotion_slider_anger_4 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_4', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, - 0.12], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.20500000000000002], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -14.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -14.0, flip: false,
   });
   
   emotion_slider_anger_5 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_5', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, - 0.29], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.38499999999999995], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -15.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -15.0, flip: false,
   });
   
   // Initialize 5 solidarity sliders
   emotion_slider_solid_1 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_1', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.39], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.335], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -16.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -16.0, flip: false,
   });
   
   emotion_slider_solid_2 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_2', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.22], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.15500000000000003], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -17.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -17.0, flip: false,
   });
   
   emotion_slider_solid_3 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_3', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.05], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.024999999999999967], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -18.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -18.0, flip: false,
   });
   
   emotion_slider_solid_4 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_4', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, - 0.12], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.20500000000000002], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -19.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -19.0, flip: false,
   });
   
   emotion_slider_solid_5 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_5', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, - 0.29], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.38499999999999995], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -20.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -20.0, flip: false,
   });
 
   // Initialize 3 threat-perception items（威胁感知：防御性通路）
   emotion_text_threat_1 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_threat_1',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.43], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -21.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.4], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -21.0
   });
   emotion_text_threat_2 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_threat_2',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.26], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -22.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.22000000000000003], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -22.0
   });
   emotion_text_threat_3 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_threat_3',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, 0.09], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -23.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, 0.040000000000000036], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -23.0
   });
   emotion_slider_threat_1 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_threat_1', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.39], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.335], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -24.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -24.0, flip: false,
   });
   emotion_slider_threat_2 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_threat_2', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.22], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.15500000000000003], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -25.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -25.0, flip: false,
   });
   emotion_slider_threat_3 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_threat_3', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, 0.05], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.024999999999999967], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -26.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -26.0, flip: false,
   });
   emotion_text_threat_4 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_threat_4',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, -0.08], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -27.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, -0.14], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -27.0
   });
   emotion_text_threat_5 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_threat_5',
-    text: '', font: 'STHeiti', units: undefined,
-    pos: [0, -0.25], draggable: false, height: 0.035, wrapWidth: 1.3, ori: 0.0,
-    languageStyle: 'LTR', color: new util.Color('black'), opacity: undefined, depth: -28.0
+    text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
+    pos: [0, -0.31999999999999995], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -28.0
   });
   emotion_slider_threat_4 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_threat_4', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, -0.12], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.20500000000000002], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -29.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -29.0, flip: false,
   });
   emotion_slider_threat_5 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_threat_5', startValue: undefined,
-    size: [1.0, 0.05], pos: [0, -0.29], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.38499999999999995], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.025, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
-    color: new util.Color('black'), markerColor: new util.Color('Red'), lineColor: new util.Color('White'),
-    opacity: undefined, fontFamily: 'STHeiti', bold: true, italic: false, depth: -30.0, flip: false,
+    color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
+    opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -30.0, flip: false,
   });
   
   // Initialize components for Routine "Emotion_Final_Submit"
@@ -911,11 +911,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'text_2',
     text: '您已完成所有评估，请点击下方按钮正式提交',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: 0.0 
   });
   
@@ -923,21 +923,21 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'final_confirm_btn',
     text: '继续',
-    font: 'STHeiti',
-    pos: [0, (- 0.4)],
-    size: [0.3, 0.1],
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [0, -0.24],
+    size: [0.30, 0.07],
     padding: null,
     anchor: 'center',
     ori: 0.0,
     units: psychoJS.window.units,
     color: 'white',
-    fillColor: 'darkgrey',
+    fillColor: '#3d536c',
     borderColor: null,
     colorSpace: 'rgb',
     borderWidth: 0.0,
     opacity: null,
     depth: -1,
-    letterHeight: 0.04,
+    letterHeight: 0.028,
     bold: true,
     italic: false,
   });
@@ -949,11 +949,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'text_3',
     text: '欢迎进入第二个社区活动\n请按空格继续',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: 1.2, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: 0.0 
   });
   
@@ -965,11 +965,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'transition_msg',
     text: '\n\n很遗憾！社区充电桩竞争激烈\n\n你所在的A小区并未争取到大部分的充电桩使用权限\n\n接下来你将会与B小区\n\n进行最后一个社区任务\n\n了解以上信息后请按空格键查看接下来的内容',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0.0], draggable: false, height: 0.032,  wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0.0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0 
   });
   
@@ -981,13 +981,13 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'text_8',
     text: '【文明住户评比活动】\n\n社区正在进行年度文明住户评比。\n您所在的 A 小区将与 B 小区进行互评。\n\n投票结果将影响：\n   • 您所在小区的额外充电桩奖励与荣誉\n    • 您个人的实验报酬与互动小区的报酬额\n\n（最终报酬将综合第一、第二个社区任务的表现计算。）\n\n作为社区代表，您拥有 20 张选票。\n请按空格键了解投票规则。',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'), opacity: undefined, depth: 0.0
+    color: new util.Color('#26384b'), opacity: undefined, depth: 0.0
   });
   
   // 投票活动介绍页 - 红色突出"10张选票"
@@ -995,13 +995,13 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'vote_red_text',
     text: '作为社区代表，您拥有 20 张选票。',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, -0.16], draggable: false, height: 0.032, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, -0.16], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('red'), opacity: undefined, depth: -1.0
+    color: new util.Color('#26384b'), opacity: undefined, depth: -1.0
   });
   
   key_resp_9 = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
@@ -1012,14 +1012,14 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'text_7',
     text: '【投票规则】\n\n我们采用票数兑换积分制。\n您需要决定将这20票如何分配给三个选项：\n\n选项A：每投1票，自己加2分，其他成员不加分；\n\n选项B：每投1票，自己和A小区成员各加1分，互动小区成员不加分；\n\n选项C：每投1票，自己和A小区成员各加1分，互动小区成员各减1分。\n\n注意：20票可以分配给三个选项并且须全部投出，\n三个选项投票数之和必须等于20！\n\n按空格键进入决策环节，\n您的互动对象是 B 小区。',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('black'), opacity: undefined, 
-    lineSpacing: 1.6, 
+    color: new util.Color('#26384b'), opacity: undefined, 
+    lineSpacing: 1.2, 
     depth: 0.0,
   });
   
@@ -1028,14 +1028,14 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'rule_red_text',
     text: '注意：共20票，可分配给三个选项且须全部投出，\n三个选项投票数之和必须等于20！',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, -0.08], draggable: false, height: 0.03, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, -0.08], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
     alignText: 'center',
     languageStyle: 'LTR',
-    color: new util.Color('red'), opacity: undefined,
-    lineSpacing: 1.5,
+    color: new util.Color('#26384b'), opacity: undefined,
+    lineSpacing: 1.2,
     depth: -1.0,
   });
   
@@ -1051,11 +1051,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'round_info',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0.42], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
+    pos: [0.0, 0.4], draggable: false, height: 0.033,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0 
   });
   
@@ -1063,11 +1063,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'warning_text',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, (- 0.25)], draggable: false, height: 0.03,  wrapWidth: 1.2, ori: 0.0,
+    pos: [0, -0.27], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('red'),  opacity: undefined,
+    color: new util.Color('#9b3434'),  opacity: undefined,
     depth: -2.0 
   });
   
@@ -1076,15 +1076,15 @@ async function experimentInit() {
     name: 'input_A',
     text: '',
     placeholder: 'undefined',
-    font: 'STHeiti',
-    pos: [(- 0.5), (- 0.25)], 
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [-0.39, -0.075], 
     draggable: false,
-    letterHeight: 0.05,
+    letterHeight: 0.032,
     lineSpacing: 1.0,
-    size: [0.15, 0.1],  units: undefined, 
+    size: [0.28, 0.075],  units: undefined, 
     ori: 0.0,
-    color: 'white', colorSpace: 'rgb',
-    fillColor: (0.2941, -0.6706, -0.6706), borderColor: undefined,
+    color: '#26384b', colorSpace: 'rgb',
+    fillColor: 'white', borderColor: '#aab8c7',
     languageStyle: 'LTR',
     bold: false, italic: false,
     opacity: undefined,
@@ -1092,7 +1092,7 @@ async function experimentInit() {
     alignment: 'center',
     overflow: 'visible',
     editable: true,
-    multiline: true,
+    multiline: false,
     anchor: 'center',
     depth: -3.0 
   });
@@ -1102,15 +1102,15 @@ async function experimentInit() {
     name: 'input_B',
     text: '',
     placeholder: 'undefined',
-    font: 'STHeiti',
-    pos: [0, (- 0.25)], 
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [0, -0.075], 
     draggable: false,
-    letterHeight: 0.04,
+    letterHeight: 0.032,
     lineSpacing: 1.0,
-    size: [0.15, 0.1],  units: undefined, 
+    size: [0.28, 0.075],  units: undefined, 
     ori: 0.0,
-    color: 'white', colorSpace: 'rgb',
-    fillColor: (0.2941, -0.6706, -0.6706), borderColor: undefined,
+    color: '#26384b', colorSpace: 'rgb',
+    fillColor: 'white', borderColor: '#aab8c7',
     languageStyle: 'LTR',
     bold: false, italic: false,
     opacity: undefined,
@@ -1118,7 +1118,7 @@ async function experimentInit() {
     alignment: 'center',
     overflow: 'visible',
     editable: true,
-    multiline: true,
+    multiline: false,
     anchor: 'center',
     depth: -4.0 
   });
@@ -1128,15 +1128,15 @@ async function experimentInit() {
     name: 'input_C',
     text: '',
     placeholder: 'undefined',
-    font: 'STHeiti',
-    pos: [0.5, (- 0.25)], 
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [0.39, -0.075], 
     draggable: false,
-    letterHeight: 0.04,
+    letterHeight: 0.032,
     lineSpacing: 1.0,
-    size: [0.15, 0.1],  units: undefined, 
+    size: [0.28, 0.075],  units: undefined, 
     ori: 0.0,
-    color: 'white', colorSpace: 'rgb',
-    fillColor: (0.2941, -0.6706, -0.6706), borderColor: undefined,
+    color: '#26384b', colorSpace: 'rgb',
+    fillColor: 'white', borderColor: '#aab8c7',
     languageStyle: 'LTR',
     bold: false, italic: false,
     opacity: undefined,
@@ -1144,7 +1144,7 @@ async function experimentInit() {
     alignment: 'center',
     overflow: 'visible',
     editable: true,
-    multiline: true,
+    multiline: false,
     anchor: 'center',
     depth: -5.0
   });
@@ -1154,25 +1154,25 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'vote_sum_warning',
     text: '⚠️ 注意：三个选项投票数之和必须等于20！',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, (- 0.38)], draggable: false, height: 0.035, wrapWidth: 1.5, ori: 0.0,
+    pos: [0, -0.2], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('yellow'),
+    color: new util.Color('#26384b'),
     opacity: undefined,
     depth: -5.5
   });
 
   pool_A_shape = new visual.Rect ({
     win: psychoJS.window, name: 'pool_A_shape', 
-    width: [0.2, 0.2][0], height: [0.2, 0.2][1],
+    width: 0.36, height: 0.31,
     ori: 0.0, 
-    pos: [(- 0.5), 0.22], 
+    pos: [-0.39, 0.1], 
     draggable: false, 
-    anchor: 'center-left', 
-    lineWidth: 3.0, 
-    lineColor: new util.Color('darkblue'), 
-    fillColor: new util.Color('lightblue'), 
+    anchor: 'center', 
+    lineWidth: 1.5, 
+    lineColor: new util.Color('#b7c5d3'), 
+    fillColor: new util.Color('#f5f8fb'), 
     colorSpace: 'rgb', 
     opacity: undefined, 
     depth: -6, 
@@ -1181,14 +1181,14 @@ async function experimentInit() {
   
   pool_B_shape = new visual.Rect ({
     win: psychoJS.window, name: 'pool_B_shape', 
-    width: [0.2, 0.2][0], height: [0.2, 0.2][1],
+    width: 0.36, height: 0.31,
     ori: 0.0, 
-    pos: [0, 0.22], 
+    pos: [0, 0.1], 
     draggable: false, 
     anchor: 'center', 
-    lineWidth: 3.0, 
-    lineColor: new util.Color('darkgreen'), 
-    fillColor: new util.Color('lightgreen'), 
+    lineWidth: 1.5, 
+    lineColor: new util.Color('#b7c5d3'), 
+    fillColor: new util.Color('#f5f8fb'), 
     colorSpace: 'rgb', 
     opacity: undefined, 
     depth: -7, 
@@ -1197,14 +1197,14 @@ async function experimentInit() {
   
   pool_C_shape = new visual.Rect ({
     win: psychoJS.window, name: 'pool_C_shape', 
-    width: [0.2, 0.2][0], height: [0.2, 0.2][1],
+    width: 0.36, height: 0.31,
     ori: 0.0, 
-    pos: [0.5, 0.22], 
+    pos: [0.39, 0.1], 
     draggable: false, 
-    anchor: 'center-right', 
-    lineWidth: 3.0, 
-    lineColor: new util.Color('darkred'), 
-    fillColor: new util.Color('lightsalmon'), 
+    anchor: 'center', 
+    lineWidth: 1.5, 
+    lineColor: new util.Color('#b7c5d3'), 
+    fillColor: new util.Color('#f5f8fb'), 
     colorSpace: 'rgb', 
     opacity: undefined, 
     depth: -8, 
@@ -1215,11 +1215,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'opponent_reminder',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, (- 0.35)], draggable: false, height: 0.04,  wrapWidth: 1.4, ori: 0.0,
+    pos: [0, -0.34], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('red'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -9.0 
   });
   
@@ -1227,21 +1227,21 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'submit_btn',
     text: '提交',
-    font: 'STHeiti',
-    pos: [0, (- 0.46)],
-    size: [0.2, 0.06],
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
+    pos: [0, -0.425],
+    size: [0.30, 0.07],
     padding: null,
     anchor: 'center',
     ori: 0.0,
     units: psychoJS.window.units,
     color: 'white',
-    fillColor: 'darkgrey',
+    fillColor: '#3d536c',
     borderColor: null,
     colorSpace: 'rgb',
     borderWidth: 0.0,
     opacity: null,
     depth: -10,
-    letterHeight: 0.035,
+    letterHeight: 0.028,
     bold: true,
     italic: false,
   });
@@ -1251,11 +1251,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'label_A',
     text: '选项A\n自己+2分\n其他人不加分',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [(- 0.5), 0.0], draggable: false, height: 0.04,  wrapWidth: 1.3, ori: 0.0,
+    pos: [-0.39, 0.12], draggable: false, height: 0.026,  wrapWidth: 0.34, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -11.0 
   });
   
@@ -1263,11 +1263,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'label_B',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0.0], draggable: false, height: 0.04,  wrapWidth: 1.3, ori: 0.0,
+    pos: [0, 0.12], draggable: false, height: 0.026,  wrapWidth: 0.34, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -12.0 
   });
   
@@ -1275,11 +1275,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'label_C',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0.5, 0.0], draggable: false, height: 0.04,  wrapWidth: 1.3, ori: 0.0,
+    pos: [0.39, 0.12], draggable: false, height: 0.026,  wrapWidth: 0.34, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: -13.0
   });
 
@@ -1287,11 +1287,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'score_preview',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, (- 0.15)], draggable: false, height: 0.035, wrapWidth: 1.4, ori: 0.0,
+    pos: [0, (- 0.15)], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('yellow'), opacity: undefined,
+    color: new util.Color('#26384b'), opacity: undefined,
     depth: -13.5
   });
 
@@ -1301,11 +1301,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'feedback_text',
     text: '',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.05,  wrapWidth: undefined, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: 0.0 
   });
   
@@ -1317,11 +1317,11 @@ async function experimentInit() {
     win: psychoJS.window,
     name: 'end_msg_text',
     text: '所有实验任务已完成！\n本研究旨在了解既往群际冲突和关注焦点对决策的影响。\n第一阶段的分配反馈由程序预设，并非实时匹配的真实决策。\n如有疑问或希望撤回数据，请联系实验员。\n按空格键保存数据，请将下载文件交给实验员。',
-    font: 'STHeiti',
+    font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: 1.3, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
-    color: new util.Color('black'),  opacity: undefined,
+    color: new util.Color('#26384b'),  opacity: undefined,
     depth: 0.0 
   });
   
@@ -2790,11 +2790,11 @@ function Transition_Match_RoutineBegin(snapshot) {
       win: psychoJS.window,
       name: 'transition_match_text',
       text: '系统已为您重新匹配，\n\n您将和一个全新的 C 小区互动。\n\n（按空格键继续）',
-      font: 'STHeiti',
+      font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
       units: undefined,
-      pos: [0, 0], draggable: false, height: 0.035, wrapWidth: 1.4, ori: 0.0,
+      pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
       languageStyle: 'LTR',
-      color: new util.Color('black'), opacity: undefined,
+      color: new util.Color('#26384b'), opacity: undefined,
       depth: 0.0
     });
 
@@ -4177,17 +4177,17 @@ function Decision_RoutineRoutineBegin(snapshot) {
     input_A.setText('');
     input_A.refresh();
     input_A.setText('');
-    input_A.setPlaceholder('请输入票数（0-20）');
+    input_A.setPlaceholder('0–20');
     input_B.setText('');
     input_B.refresh();
     input_B.setText('');
-    input_B.setPlaceholder('请输入票数（0-20）');
+    input_B.setPlaceholder('0–20');
     input_C.setText('');
     input_C.refresh();
     input_C.setText('');
-    input_C.setPlaceholder('请输入票数（0-20）');
+    input_C.setPlaceholder('0–20');
     opponent_reminder.setText(opponent_status);
-    submit_btn.setText('ok');
+    submit_btn.setText('提交');
     // reset submit_btn to account for continued clicks & clear times on/off
     submit_btn.reset()
     submit_btn.wasClicked = false;
@@ -4929,9 +4929,9 @@ let overlayState = null;
 function overlayForm(title, fields, validate, save) {
   if (!overlayState) {
     const panel = document.createElement('form');
-    panel.style.cssText='position:fixed;inset:0;z-index:99999;background:#ddd;color:#222;overflow:auto;padding:5vh 12vw;font:20px sans-serif';
+    panel.className='experiment-overlay';
     const heading=document.createElement('h2'); heading.textContent=title; panel.append(heading);
-    for(const f of fields){const label=document.createElement('label');label.style.display='block';label.style.margin='20px 0';label.textContent=f.text+' ';const el=document.createElement(f.options?'select':'textarea');el.name=f.name;el.required=true;if(f.options){el.add(new Option('请选择',''));for(const v of f.options)el.add(new Option(v,v));}label.append(el);panel.append(label);}
+    for(const f of fields){const label=document.createElement('label');label.textContent=f.text+' ';const el=document.createElement(f.options?'select':'textarea');el.name=f.name;el.required=true;if(f.options){el.add(new Option('请选择',''));for(const v of f.options)el.add(new Option(v,v));}label.append(el);panel.append(label);}
     const msg=document.createElement('p');msg.style.color='red';panel.append(msg);const btn=document.createElement('button');btn.textContent='提交并继续';panel.append(btn);
     overlayState={panel,done:false,attempts:0};
     panel.onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(panel));overlayState.attempts++;if(!validate(values)){msg.textContent='请重新阅读：A池自己+2，其他人不变；B池自己和每位A小区其他成员+1，B小区不变；C池自己和每位A小区其他成员+1，每位B小区成员−1。';return;}save(values,overlayState.attempts);overlayState.done=true;};document.body.append(panel);
