@@ -1,3 +1,19 @@
+
+// Presentation-only formatting: Chinese character cells, punctuation-aware wrapping.
+function proseLayout(value) {
+  const width = 32;
+  const cell = c => /[\x00-\x7f]/.test(c) ? 0.5 : 1;
+  return String(value).split('\n').map(line => {
+    let rows=[], row='', n=0;
+    for (const c of line.trim()) {
+      if (n+cell(c)>width && row && !/[，。！？；：、）】》”’]/.test(c)) {
+        rows.push(row); row=''; n=0;
+      }
+      row+=c; n+=cell(c);
+    }
+    rows.push(row); return rows.join('\n');
+  }).join('\n');
+}
 /*
  * Experiment3.31测试
  */
@@ -264,11 +280,11 @@ async function experimentInit() {
   firstClock = new util.Clock();
   text_5 = new visual.TextStim({
     win: psychoJS.window,
-    text: '欢迎参加我们的社区互动实验\n\n你将处于一个未来社区中，社区里共有A、B、C三个小区。\n这是一个旨在通过数字化手段实现资源共享的现代化社区。\n在这里，所有的公共设施——包括绿地、健身房以及电力资源，\n都由社区内的居民共同管理与维护。\n您将作为某一小区的居民，在本次活动中完成几个社区任务。\n准备好后按空格键继续。\n如有问题请联系实验人员。',
+    text: proseLayout('欢迎参加我们的社区互动实验\n\n你将处于一个未来社区中，社区里共有A、B、C三个小区。\n这是一个旨在通过数字化手段实现资源共享的现代化社区。\n在这里，所有的公共设施——包括绿地、健身房以及电力资源，\n都由社区内的居民共同管理与维护。\n您将作为某一小区的居民，在本次活动中完成几个社区任务。\n准备好后按空格键继续。\n如有问题请联系实验人员。'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
-    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
-    alignText: 'center',
+    alignText: 'left',
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     lineSpacing: 1.2, 
@@ -287,7 +303,7 @@ async function experimentInit() {
     draggable: false,
     anchor: 'center',
     lineWidth: 2.0,
-    lineColor: new util.Color('#ffffff'),
+    lineColor: new util.Color('#b5c2d0'),
     fillColor: undefined,
     colorSpace: 'rgb',
     opacity: undefined,
@@ -300,12 +316,12 @@ async function experimentInit() {
   instr_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'instr_text',
-    text: '【背景介绍】请仔细阅读\n\n按照社区规划，A小区与B小区共同使用社区共享充电站。\n\n随着新能源汽车普及，\n两小区新能源车数量快速增长，\n充电需求大致相当。\n而充电桩容量有限，\n该充电站共20个充电桩，\n不能完全满足两小区需求。\n物业决定征求成员意见来决定最终分配方案。\n\n注意：您被随机分配为A小区成员，\n您的决策将影响您个人、同小区成员及B小区成员的利益。\n\n了解后请按空格键继续',
+    text: proseLayout('【背景介绍】请仔细阅读\n\n按照社区规划，A小区与B小区共同使用社区共享充电站。\n\n随着新能源汽车普及，两小区新能源车数量快速增长，充电需求大致相当。而充电桩容量有限，该充电站共20个充电桩，不能完全满足两小区需求。物业决定征求成员意见来决定最终分配方案。\n\n注意：您被随机分配为A小区成员，\n您的决策将影响您个人、同小区成员及B小区成员的利益。\n\n了解后请按空格键继续'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
-    alignText: 'center',
+    alignText: 'left',
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0,
@@ -320,12 +336,12 @@ async function experimentInit() {
   framing_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'framing_text',
-    text: '',
+    text: proseLayout(''),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
-    alignText: 'center',
+    alignText: 'left',
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     depth: -2.0,
@@ -341,7 +357,7 @@ async function experimentInit() {
     draggable: false,
     anchor: 'center',
     lineWidth: 2.5,
-    lineColor: new util.Color('#ffffff'),
+    lineColor: new util.Color('#b5c2d0'),
     fillColor: undefined,
     colorSpace: 'rgb',
     opacity: undefined,
@@ -383,7 +399,7 @@ async function experimentInit() {
   framing_mc_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'framing_mc_text',
-    text: '在刚才的投票任务中，你更关注什么？\n（1 = 个人得分/个人利益，7 = A小区整体利益）\n请拖动下方滑块，松手即记录',
+    text: '在刚才的投票任务中，你更关注什么？\n（1 = 个人得分/个人利益，7 = A小区整体利益）\n请拖动下方滑块，松手即记录\n\n请选择符合的数字，按空格键提交。',
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
     pos: [0, 0.15], draggable: false, height: 0.03, wrapWidth: 1.06, ori: 0.0,
@@ -409,12 +425,12 @@ async function experimentInit() {
   svo_intro_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'svo_intro_text',
-    text: '接下来您将回答一些问题\n\n请根据您自己的观点，评价每条陈述与您实际情况的符合程度。\n请选择最符合您真实想法的选项，没有对错之分。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择\n\n按空格键继续',
+    text: proseLayout('接下来您将回答一些问题\n\n请根据您自己的观点，评价每条陈述与您实际情况的符合程度。\n请选择最符合您真实想法的选项，没有对错之分。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择\n\n按空格键继续'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height', 
-    pos: [0, 0], draggable: false, height: 0.026,  wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
-    alignText: 'center',
+    alignText: 'left',
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0 
@@ -623,13 +639,14 @@ async function experimentInit() {
   feedback_display = new visual.TextStim({
     win: psychoJS.window,
     name: 'feedback_display',
-    text: '',
+    text: proseLayout(''),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
-    depth: -1.0
+    depth: -1.0,
+    alignText: 'left'
   });
   
   key_resp_2 = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
@@ -639,12 +656,12 @@ async function experimentInit() {
   intro_text_emotion = new visual.TextStim({
     win: psychoJS.window,
     name: 'intro_text_emotion',
-    text: '接下来，我们需要了解您在刚才互动后的真实感受。\n选项无好坏之分，请按真实感受填写。\n请根据接下来的题目要求，选择最符合您当前状态的选项。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择\n\n准备好了请按空格键开始。',
+    text: proseLayout('接下来，我们需要了解您在刚才互动后的真实感受。\n选项无好坏之分，请按真实感受填写。\n请根据接下来的题目要求，选择最符合您当前状态的选项。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择\n\n准备好了请按空格键开始。'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
-    alignText: 'center',
+    alignText: 'left',
     languageStyle: 'LTR',
     color: new util.Color('#26384b'), opacity: undefined, depth: -1.0
   });
@@ -653,40 +670,46 @@ async function experimentInit() {
   
   // Initialize components for Routine "Emotion_Measurement"
   Emotion_MeasurementClock = new util.Clock();
+  emotionPageHint = new visual.TextStim({
+    win: psychoJS.window, name: 'emotionPageHint', units: 'height',
+    text: '点击符合的数字，全部完成后按空格提交。',
+    font: 'Microsoft YaHei, PingFang SC, sans-serif', pos: [0, 0.445],
+    height: 0.027, wrapWidth: 1.15, color: new util.Color('#26384b')
+  });
   
   // Initialize 5 anger emotion text items (y positions: 0.35, 0.18, 0.01, -0.16, -0.33)
   emotion_text_anger_1 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_1',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, 0.4], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0.355], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -1.0
   });
   
   emotion_text_anger_2 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_2',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, 0.22000000000000003], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0.190], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -2.0
   });
   
   emotion_text_anger_3 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_3',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, 0.040000000000000036], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0.025], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -3.0
   });
   
   emotion_text_anger_4 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_4',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, -0.14], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, -0.140], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -4.0
   });
   
   emotion_text_anger_5 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_anger_5',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, -0.31999999999999995], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, -0.305], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -5.0
   });
   
@@ -694,44 +717,44 @@ async function experimentInit() {
   emotion_text_solid_1 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_1',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, 0.4], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0.355], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -6.0
   });
   
   emotion_text_solid_2 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_2',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, 0.22000000000000003], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0.190], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -7.0
   });
   
   emotion_text_solid_3 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_3',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, 0.040000000000000036], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0.025], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -8.0
   });
   
   emotion_text_solid_4 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_4',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, -0.14], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, -0.140], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -9.0
   });
   
   emotion_text_solid_5 = new visual.TextStim({
     win: psychoJS.window, name: 'emotion_text_solid_5',
     text: '', font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', units: undefined,
-    pos: [0, -0.31999999999999995], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, -0.305], draggable: false, height: 0.028, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR', color: new util.Color('#26384b'), opacity: undefined, depth: -10.0
   });
   
   // Initialize 5 anger sliders (below each text: y positions: 0.28, 0.11, -0.06, -0.23, -0.40)
   emotion_slider_anger_1 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_1', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, 0.335], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.300], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -11.0, flip: false,
@@ -739,9 +762,9 @@ async function experimentInit() {
   
   emotion_slider_anger_2 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_2', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, 0.15500000000000003], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.135], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -12.0, flip: false,
@@ -749,9 +772,9 @@ async function experimentInit() {
   
   emotion_slider_anger_3 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_3', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, -0.024999999999999967], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.030], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -13.0, flip: false,
@@ -759,9 +782,9 @@ async function experimentInit() {
   
   emotion_slider_anger_4 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_4', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, -0.20500000000000002], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.195], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -14.0, flip: false,
@@ -769,9 +792,9 @@ async function experimentInit() {
   
   emotion_slider_anger_5 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_anger_5', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, -0.38499999999999995], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.360], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -15.0, flip: false,
@@ -780,9 +803,9 @@ async function experimentInit() {
   // Initialize 5 solidarity sliders
   emotion_slider_solid_1 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_1', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, 0.335], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.300], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -16.0, flip: false,
@@ -790,9 +813,9 @@ async function experimentInit() {
   
   emotion_slider_solid_2 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_2', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, 0.15500000000000003], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, 0.135], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -17.0, flip: false,
@@ -800,9 +823,9 @@ async function experimentInit() {
   
   emotion_slider_solid_3 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_3', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, -0.024999999999999967], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.030], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -18.0, flip: false,
@@ -810,9 +833,9 @@ async function experimentInit() {
   
   emotion_slider_solid_4 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_4', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, -0.20500000000000002], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.195], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -19.0, flip: false,
@@ -820,9 +843,9 @@ async function experimentInit() {
   
   emotion_slider_solid_5 = new visual.Slider({
     win: psychoJS.window, name: 'emotion_slider_solid_5', startValue: undefined,
-    size: [0.94, 0.035], pos: [0, -0.38499999999999995], ori: 0.0, units: psychoJS.window.units,
+    size: [0.94, 0.035], pos: [0, -0.360], ori: 0.0, units: psychoJS.window.units,
     labels: ["1\n非常不认同", "2\n比较不认同", "3\n有点不认同", "4\n不确定", "5\n有点认同", "6\n比较认同", "7\n非常认同"],
-    fontSize: 0.021, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
+    fontSize: 0.018, ticks: [1, 2, 3, 4, 5, 6, 7], granularity: 1.0,
     style: ["RATING", "LABELS_20", "TRIANGLE_MARKER"],
     color: new util.Color('black'), markerColor: new util.Color('#405b78'), lineColor: new util.Color('#8393a5'),
     opacity: undefined, fontFamily: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif', bold: true, italic: false, depth: -20.0, flip: false,
@@ -910,7 +933,7 @@ async function experimentInit() {
   text_2 = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_2',
-    text: '您已完成所有评估，请点击下方按钮正式提交',
+    text: '您已完成所有评估，请按空格键或点击下方按钮正式提交。',
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
@@ -964,13 +987,14 @@ async function experimentInit() {
   transition_msg = new visual.TextStim({
     win: psychoJS.window,
     name: 'transition_msg',
-    text: '\n\n很遗憾！社区充电桩竞争激烈\n\n你所在的A小区并未争取到大部分的充电桩使用权限\n\n接下来你将会与B小区\n\n进行最后一个社区任务\n\n了解以上信息后请按空格键查看接下来的内容',
+    text: proseLayout('\n\n很遗憾！社区充电桩竞争激烈\n\n你所在的A小区并未争取到大部分的充电桩使用权限\n\n接下来你将会与B小区\n\n进行最后一个社区任务\n\n了解以上信息后请按空格键查看接下来的内容'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0.0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0.0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
-    depth: -1.0 
+    depth: -1.0 ,
+    alignText: 'left'
   });
   
   key_resp_3 = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
@@ -980,12 +1004,12 @@ async function experimentInit() {
   text_8 = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_8',
-    text: '【文明住户评比活动】\n\n社区正在进行年度文明住户评比。\n您所在的 A 小区将与 B 小区进行互评。\n\n投票结果将影响：\n   • 您所在小区的额外充电桩奖励与荣誉\n    • 您个人的实验报酬与互动小区的报酬额\n\n（最终报酬将综合第一、第二个社区任务的表现计算。）\n\n作为社区代表，您拥有 20 张选票。\n请按空格键了解投票规则。',
+    text: proseLayout('【文明住户评比活动】\n\n社区正在进行年度文明住户评比。\n您所在的 A 小区将与 B 小区进行互评。\n\n投票结果将影响：\n   • 您所在小区的额外充电桩奖励与荣誉\n    • 您个人的实验报酬与互动小区的报酬额\n\n（最终报酬将综合第一、第二个社区任务的表现计算。）\n\n作为社区代表，您拥有 20 张选票。\n请按空格键了解投票规则。'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined,
-    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
-    alignText: 'center',
+    alignText: 'left',
     languageStyle: 'LTR',
     color: new util.Color('#26384b'), opacity: undefined, depth: 0.0
   });
@@ -1011,12 +1035,12 @@ async function experimentInit() {
   text_7 = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_7',
-    text: '【投票规则】\n\n我们采用票数兑换积分制。\n您需要决定将这20票如何分配给三个选项：\n\n选项A：每投1票，自己加2分，其他成员不加分；\n\n选项B：每投1票，自己和A小区成员各加1分，互动小区成员不加分；\n\n选项C：每投1票，自己和A小区成员各加1分，互动小区成员各减1分。\n\n注意：20票可以分配给三个选项并且须全部投出，\n三个选项投票数之和必须等于20！\n\n按空格键进入决策环节，\n您的互动对象是 B 小区。',
+    text: proseLayout('【投票规则】\n\n我们采用票数兑换积分制。\n您需要决定将这20票如何分配给三个选项：\n\n选项A：每投1票，自己加2分，其他成员不加分；\n\n选项B：每投1票，自己和A小区成员各加1分，互动小区成员不加分；\n\n选项C：每投1票，自己和A小区成员各加1分，互动小区成员各减1分。\n\n注意：20票可以分配给三个选项并且须全部投出，\n三个选项投票数之和必须等于20！\n\n按空格键进入决策环节，\n您的互动对象是 B 小区。'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
-    pos: [0, 0], draggable: false, height: 0.026, wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     anchor: 'center',
-    alignText: 'center',
+    alignText: 'left',
     languageStyle: 'LTR',
     color: new util.Color('#26384b'), opacity: undefined, 
     lineSpacing: 1.2, 
@@ -1300,13 +1324,14 @@ async function experimentInit() {
   feedback_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'feedback_text',
-    text: '',
+    text: proseLayout(''),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
-    depth: 0.0 
+    depth: 0.0 ,
+    alignText: 'left'
   });
   
   key_resp_5 = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
@@ -1316,13 +1341,14 @@ async function experimentInit() {
   end_msg_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'end_msg_text',
-    text: '所有实验任务已完成！\n本研究旨在了解既往群际冲突和关注焦点对决策的影响。\n第一阶段的分配反馈由程序预设，并非实时匹配的真实决策。\n如有疑问或希望撤回数据，请联系实验员。\n按空格键保存数据，请将下载文件交给实验员。',
+    text: proseLayout('所有实验任务已完成！\n本研究旨在了解既往群际冲突和关注焦点对决策的影响。\n第一阶段的分配反馈由程序预设，并非实时匹配的真实决策。\n如有疑问或希望撤回数据，请联系实验员。\n按空格键保存数据，请将下载文件交给实验员。'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: 1.06, ori: 0.0,
+    pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
-    depth: 0.0 
+    depth: 0.0 ,
+    alignText: 'left'
   });
   
   end_key = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
@@ -1648,12 +1674,12 @@ function Framing_RoutineRoutineBegin(snapshot) {
     // update component parameters for each repeat
     // 根据 framing 条件呈现对应框架材料（1=群体框架，2=个体框架）
     if ((expInfo["framing"] === "2")) {
-      framing_text.text = FRAMING_TEXT_INDIV;
+      framing_text.setText(proseLayout(FRAMING_TEXT_INDIV));
     } else {
-      framing_text.text = FRAMING_TEXT_GROUP;
+      framing_text.setText(proseLayout(FRAMING_TEXT_GROUP));
     }
     framing_text.anchor = "center";
-    framing_text.alignText = "center";
+    framing_text.alignText = "left";
     key_resp_framing.keys = undefined;
     key_resp_framing.rt = undefined;
     _key_resp_framing_allKeys = [];
@@ -1777,6 +1803,7 @@ function Framing_RoutineRoutineEnd(snapshot) {
 
 function Framing_Check_RoutineRoutineBegin(snapshot) {
   return async function () {
+    responseSpace = false;
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
     
     //--- Prepare to start Routine 'Framing_Check_Routine' ---
@@ -1825,7 +1852,7 @@ function Framing_Check_RoutineRoutineEachFrame() {
     if (framing_mc_slider.status === PsychoJS.Status.STARTED) {
     }
     // Check slider for response to end Routine
-    if (framing_mc_slider.getRating() !== undefined && framing_mc_slider.status === PsychoJS.Status.STARTED) {
+    if (takeResponseSpace() && framing_mc_slider.getRating() != null && framing_mc_slider.status === PsychoJS.Status.STARTED) {
       continueRoutine = false;
     }
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
@@ -1885,7 +1912,7 @@ function SVO_IntroRoutineBegin(snapshot) {
     SVO_IntroMaxDurationReached = false;
     // update component parameters for each repeat
     // Run 'Begin Routine' code from code_11
-    svo_intro_text.alignText = "center";
+    svo_intro_text.alignText = "left";
     svo_intro_text.anchor = "center";
     
     key_resp_svo_intro.keys = undefined;
@@ -2186,6 +2213,7 @@ function roundsLoopEndIteration(scheduler, snapshot) {
 
 function SVO_RoutineRoutineBegin(snapshot) {
   return async function () {
+    responseSpace = false;
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
     
     //--- Prepare to start Routine 'SVO_Routine' ---
@@ -2198,7 +2226,7 @@ function SVO_RoutineRoutineBegin(snapshot) {
     routineTimer.reset();
     SVO_RoutineMaxDurationReached = false;
     // update component parameters for each repeat
-    svo_text.setText(question);
+    svo_text.setText(question + "\n\n请选择符合的数字，按空格键提交。");
     svo_slider.reset()
     psychoJS.experiment.addData('SVO_Routine.started', globalClock.getTime());
     SVO_RoutineMaxDuration = null
@@ -2320,7 +2348,7 @@ function SVO_RoutineRoutineEachFrame() {
     
     
     // Check svo_slider for response to end Routine
-    if (svo_slider.getRating() !== undefined && svo_slider.status === PsychoJS.Status.STARTED) {
+    if (takeResponseSpace() && svo_slider.getRating() != null && svo_slider.status === PsychoJS.Status.STARTED) {
       continueRoutine = false; }
     // check for quit (typically the Esc key)
     if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
@@ -2386,6 +2414,7 @@ function SVO_RoutineRoutineEnd(snapshot) {
 
 function Struggle_RoutineRoutineBegin(snapshot) {
   return async function () {
+    responseSpace = false;
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
     
     //--- Prepare to start Routine 'Struggle_Routine' ---
@@ -2400,7 +2429,7 @@ function Struggle_RoutineRoutineBegin(snapshot) {
     // update component parameters for each repeat
     // Run 'Begin Routine' code from struggle_code
     current_round_display = 1;
-    round_info_text = "";
+    round_info_text = "填写完成后，按空格键或点击提交。";
     input_quota.text = "";
     warning_text_struggle.text = "";
     opponent_status = "\u63d0\u793a\u540c\u5c0f\u533a\u6210\u5458\u4ee5\u53ca\u5bf9\u65b9B\u5c0f\u6210\u5458\u4e5f\u6b63\u5728\u9884\u7559\u5145\u7535\u6869\u3002";
@@ -2413,7 +2442,7 @@ function Struggle_RoutineRoutineBegin(snapshot) {
     input_quota.setText('');
     input_quota.setPlaceholder('输入0-20个');
     opponent_reminder_struggle.setText(opponent_status);
-    submit_btn_struggle.setText('ok');
+    submit_btn_struggle.setText('提交');
     // reset submit_btn_struggle to account for continued clicks & clear times on/off
     submit_btn_struggle.reset()
     submit_btn_struggle.wasClicked = false;
@@ -2543,8 +2572,9 @@ function Struggle_RoutineRoutineEachFrame() {
 
 
     // check whether submit_btn_struggle has been pressed
-    if (submit_btn_struggle.status === PsychoJS.Status.STARTED && submit_btn_struggle.isClicked) {
-      if (!submit_btn_struggle.wasClicked) {
+    const spaceSubmit = takeResponseSpace();
+    if (submit_btn_struggle.status === PsychoJS.Status.STARTED && (submit_btn_struggle.isClicked || spaceSubmit)) {
+      if (!submit_btn_struggle.wasClicked || spaceSubmit) {
         // store time of first click
         submit_btn_struggle.timesOn.push(submit_btn_struggle.clock.getTime());
         submit_btn_struggle.timesOff.push(submit_btn_struggle.clock.getTime());
@@ -2636,7 +2666,7 @@ function Conflict_RoutineRoutineBegin(snapshot) {
     Conflict_RoutineMaxDurationReached = false;
     // update component parameters for each repeat
     // Run 'Begin Routine' code from code_4
-    feedback_display.setText(conflict_feedback);
+    feedback_display.setText(proseLayout(conflict_feedback));
     key_resp_2.keys = undefined;
     key_resp_2.rt = undefined;
     _key_resp_2_allKeys = [];
@@ -2913,7 +2943,7 @@ function Emotion_IntroRoutineBegin(snapshot) {
     // 根据组别动态修改情绪测量介绍文字
     const emotion_group = Number.parseInt(expInfo["group"]);
     if (emotion_group === 2) {
-      intro_text_emotion.setText('接下来，我们需要了解您在刚才互动后的真实感受。\n\n选项无好坏之分，请按真实感受填写。\n请根据接下来的题目要求，选择最符合您当前状态的选项。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择。\n\n准备好了请按空格键开始');
+      intro_text_emotion.setText(proseLayout('接下来，我们需要了解您在刚才互动后的真实感受。\n\n选项无好坏之分，请按真实感受填写。\n请根据接下来的题目要求，选择最符合您当前状态的选项。\n\n【说明】\n1 = 非常不认同\n2 = 比较不认同\n3 = 有点不认同\n4 = 不确定\n5 = 有点认同\n6 = 比较认同\n7 = 非常认同\n\n点击对应的数字分值完成选择。\n\n准备好了请按空格键开始'));
     }
 
     intro_key_emotion.keys = undefined;
@@ -3055,6 +3085,7 @@ function Emotion_IntroRoutineEnd(snapshot) {
 
 function Emotion_MeasurementRoutineBegin(snapshot) {
   return async function () {
+    responseSpace = false;
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
     
     //--- Prepare to start Routine 'Emotion_Measurement' ---
@@ -3144,7 +3175,7 @@ function Emotion_MeasurementRoutineBegin(snapshot) {
     psychoJS.experiment.addData('emotion_page_type', current_page);
     Emotion_MeasurementMaxDuration = null
     // keep track of which components have finished
-    Emotion_MeasurementComponents = [];
+    Emotion_MeasurementComponents = [emotionPageHint];
     
     // 根据页面类型添加组件
     if (current_page === 'anger') {
@@ -3246,7 +3277,7 @@ function Emotion_MeasurementRoutineEachFrame() {
     }
     
     // 只有当所有滑块都有值时才结束routine
-    if (all_sliders_filled) {
+    if (takeResponseSpace() && all_sliders_filled && Emotion_MeasurementComponents.filter(c => typeof c.getRating === "function").every(c => c.getRating() != null)) {
         continueRoutine = false;
     }
     // check for quit (typically the Esc key)
@@ -3379,6 +3410,7 @@ function Emotion_MeasurementRoutineEnd(snapshot) {
 
 function Emotion_Final_SubmitRoutineBegin(snapshot) {
   return async function () {
+    responseSpace = false;
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
     
     //--- Prepare to start Routine 'Emotion_Final_Submit' ---
@@ -3443,8 +3475,9 @@ function Emotion_Final_SubmitRoutineEachFrame() {
 
 
     // check whether final_confirm_btn has been pressed
-    if (final_confirm_btn.status === PsychoJS.Status.STARTED && final_confirm_btn.isClicked) {
-      if (!final_confirm_btn.wasClicked) {
+    const spaceSubmit = takeResponseSpace();
+    if (final_confirm_btn.status === PsychoJS.Status.STARTED && (final_confirm_btn.isClicked || spaceSubmit)) {
+      if (!final_confirm_btn.wasClicked || spaceSubmit) {
         // store time of first click
         final_confirm_btn.timesOn.push(final_confirm_btn.clock.getTime());
         final_confirm_btn.timesOff.push(final_confirm_btn.clock.getTime());
@@ -3679,7 +3712,7 @@ function Transition_RoutineRoutineBegin(snapshot) {
     Transition_RoutineMaxDurationReached = false;
     // update component parameters for each repeat
     // Run 'Begin Routine' code from code_6
-    transition_msg.setText("接下来您将继续与刚才的B小区进行最后一个社区任务。\n\n请按空格键继续。");
+    transition_msg.setText(proseLayout("接下来您将继续与刚才的B小区进行最后一个社区任务。\n\n请按空格键继续。"));
     try {
         current_group = Number.parseInt(expInfo["group"]);
     } catch(e) {
@@ -4132,6 +4165,7 @@ function ruleRoutineEnd(snapshot) {
 
 function Decision_RoutineRoutineBegin(snapshot) {
   return async function () {
+    responseSpace = false;
     TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
     
     //--- Prepare to start Routine 'Decision_Routine' ---
@@ -4172,7 +4206,7 @@ function Decision_RoutineRoutineBegin(snapshot) {
     input_C.text = "";
     warning_text.text = "";
     
-    round_info.setText(round_info_text);
+    round_info.setText(round_info_text + "\n填写完成后，按空格键或点击提交。");
     warning_text.setText('');
     input_A.setText('');
     input_A.refresh();
@@ -4391,8 +4425,9 @@ function Decision_RoutineRoutineEachFrame() {
 
 
     // check whether submit_btn has been pressed
-    if (submit_btn.status === PsychoJS.Status.STARTED && submit_btn.isClicked) {
-      if (!submit_btn.wasClicked) {
+    const spaceSubmit = takeResponseSpace();
+    if (submit_btn.status === PsychoJS.Status.STARTED && (submit_btn.isClicked || spaceSubmit)) {
+      if (!submit_btn.wasClicked || spaceSubmit) {
         // store time of first click
         submit_btn.timesOn.push(submit_btn.clock.getTime());
         submit_btn.timesOff.push(submit_btn.clock.getTime());
@@ -4543,7 +4578,7 @@ function Round_FeedbackRoutineBegin(snapshot) {
     Round_FeedbackMaxDurationReached = false;
     // update component parameters for each repeat
     feedback_msg = `本轮得分反馈\n\n您的选择：\n选项A: ${val_a || 0}分 | 选项B: ${val_b || 0}分 | 选项C: ${val_c || 0}分\n\n本轮收益：\n您自己：+${self_score || 0}分\nA小区其他成员每人：+${teammate_score || 0}分\n${opponent_name}成员每人：${opponent_score || 0}分\n\n按空格键继续`;
-    feedback_text.setText(feedback_msg);
+    feedback_text.setText(proseLayout(feedback_msg));
     key_resp_5.keys = undefined;
     key_resp_5.rt = undefined;
     _key_resp_5_allKeys = [];
@@ -4930,14 +4965,27 @@ function overlayForm(title, fields, validate, save) {
   if (!overlayState) {
     const panel = document.createElement('form');
     panel.className='experiment-overlay';
-    const heading=document.createElement('h2'); heading.textContent=title; panel.append(heading);
+    const heading=document.createElement('h2'); heading.textContent=title; panel.append(heading); const hint=document.createElement("p"); hint.textContent="全部完成后，按空格键或点击提交并继续（输入文字时请使用按钮）。"; panel.append(hint);
     for(const f of fields){const label=document.createElement('label');label.textContent=f.text+' ';const el=document.createElement(f.options?'select':'textarea');el.name=f.name;el.required=true;if(f.options){el.add(new Option('请选择',''));for(const v of f.options)el.add(new Option(v,v));}label.append(el);panel.append(label);}
     const msg=document.createElement('p');msg.style.color='red';panel.append(msg);const btn=document.createElement('button');btn.textContent='提交并继续';panel.append(btn);
     overlayState={panel,done:false,attempts:0};
     panel.onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(panel));overlayState.attempts++;if(!validate(values)){msg.textContent='请重新阅读：A池自己+2，其他人不变；B池自己和每位A小区其他成员+1，B小区不变；C池自己和每位A小区其他成员+1，每位B小区成员−1。';return;}save(values,overlayState.attempts);overlayState.done=true;};document.body.append(panel);
+    panel.tabIndex=0; panel.focus();
+    panel.addEventListener('keydown', e=>{if(e.code==='Space' && !e.repeat && !['TEXTAREA','INPUT','SELECT','BUTTON'].includes(e.target.tagName)){e.preventDefault();panel.requestSubmit();}});
   }
   if(!overlayState.done)return Scheduler.Event.FLIP_REPEAT;
   overlayState.panel.remove();overlayState=null;return Scheduler.Event.NEXT;
 }
 function comprehensionCheck(){return overlayForm('规则理解检验',[{name:'a',text:'A池投入1票，自己获得多少分？',options:['0','1','2']},{name:'b',text:'B池投入1票，每位B小区成员得分变化？',options:['-1','0','1']},{name:'c',text:'C池投入1票，每位B小区成员得分变化？',options:['-1','0','1']}],v=>v.a==='2'&&v.b==='0'&&v.c==='-1',(v,n)=>{psychoJS.experiment.addData('comprehension_attempts',n);psychoJS.experiment.nextEntry();});}
 function postChecks(){const opts=['1','2','3','4','5','6','7'];return overlayForm('最后几个问题（1=非常不认同，7=非常认同）',[{name:'fairness',text:'第一阶段的充电桩分配结果是公平的。',options:opts},{name:'conflict_check',text:'第一阶段A小区与B小区之间存在利益冲突。',options:opts},{name:'belief',text:'我相信实验中呈现的其他小区成员及其决策是真实的。',options:opts},{name:'suspicion',text:'你认为本实验主要想研究什么？'}],()=>true,v=>{for(const [k,x] of Object.entries(v))psychoJS.experiment.addData(k,x);psychoJS.experiment.nextEntry();});}
+
+let emotionPageHint;
+let responseSpace = false;
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !e.repeat) responseSpace = true;
+});
+function takeResponseSpace() {
+  const pressed = responseSpace;
+  responseSpace = false;
+  return pressed;
+}
