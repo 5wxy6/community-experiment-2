@@ -4962,11 +4962,21 @@ window.startExperiment = async function(formData) {
 
 let overlayState = null;
 function overlayForm(title, fields, validate, save) {
+  const isQuiz = fields.some(f => f.correct !== undefined);
   if (!overlayState) {
     const panel = document.createElement('form');
     panel.className='experiment-overlay';
-    const heading=document.createElement('h2'); heading.textContent=title; panel.append(heading); const hint=document.createElement("p"); hint.textContent="全部完成后，按空格键或点击提交并继续（输入文字时请使用按钮）。"; panel.append(hint);
-    for(const f of fields){const label=document.createElement('label');label.textContent=f.text+' ';const el=document.createElement(f.options?'select':'textarea');el.name=f.name;el.required=true;if(f.options){el.add(new Option('请选择',''));for(const v of f.options)el.add(new Option(v,v));}label.append(el);panel.append(label);}
+    const heading=document.createElement('h2'); heading.textContent=title; panel.append(heading);
+    const hint=document.createElement('p'); hint.textContent=isQuiz?'请根据刚才的投票规则回答以下问题。全部完成后，点击提交并继续。':'全部完成后，按空格键或点击提交并继续（输入文字时请使用按钮）。'; panel.append(hint);
+    const feedback = new Map();
+    for(const f of fields){
+      const label=document.createElement('label'); label.textContent=f.text+' ';
+      const el=document.createElement(f.options?'select':'textarea'); el.name=f.name; el.required=true;
+      if(f.options){el.add(new Option('请选择',''));for(const v of f.options)el.add(new Option(f.labels?.[v] ?? v,v));}
+      label.append(el);
+      if(isQuiz){const note=document.createElement('span'); note.style.cssText='display:block;color:#b42318;font-size:0.85em;line-height:1.5;margin-top:6px';note.setAttribute('aria-live','polite');label.append(note);feedback.set(f.name,note);el.addEventListener('change',()=>{note.textContent='';el.removeAttribute('aria-invalid');});}
+      panel.append(label);
+    }
     const msg=document.createElement('p');msg.style.color='red';panel.append(msg);const btn=document.createElement('button');btn.textContent='提交并继续';panel.append(btn);
     overlayState={panel,done:false,attempts:0};
     const state = overlayState;
@@ -4979,7 +4989,14 @@ function overlayForm(title, fields, validate, save) {
       }
       state.attempts++;
       if (!validate(values)) {
-        msg.textContent = '答案有误，请重新阅读：A池自己+2，其他人不变；B池自己和每位A小区其他成员+1，B小区不变；C池自己和每位A小区其他成员+1，每位B小区成员−1。修改答案后请再次提交。';
+        for(const f of fields){
+          const wrong=f.correct!==undefined && values[f.name]!==f.correct;
+          const note=feedback.get(f.name);
+          if(note)note.textContent=wrong?f.feedback:'';
+          const el=panel.elements.namedItem(f.name);
+          if(wrong)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+        }
+        msg.textContent = '请修改有提示的题目后再次提交。';
         return;
       }
       save(values,state.attempts);
@@ -5000,7 +5017,14 @@ function overlayForm(title, fields, validate, save) {
   if(!overlayState.done)return Scheduler.Event.FLIP_REPEAT;
   overlayState.panel.remove();overlayState=null;return Scheduler.Event.NEXT;
 }
-function comprehensionCheck(){return overlayForm('规则理解检验',[{name:'a',text:'A池投入1票，自己获得多少分？',options:['0','1','2']},{name:'b',text:'B池投入1票，每位B小区成员得分变化？',options:['-1','0','1']},{name:'c',text:'C池投入1票，每位B小区成员得分变化？',options:['-1','0','1']}],v=>v.a==='2'&&v.b==='0'&&v.c==='-1',(v,n)=>{psychoJS.experiment.addData('comprehension_attempts',n);psychoJS.experiment.nextEntry();});}
+function comprehensionCheck(){
+  const changes={'-1':'减少1分','0':'保持不变','1':'增加1分'};
+  return overlayForm('规则理解检验',[
+    {name:'a',text:'A池：每投入1票，您自己可以获得多少分？',options:['0','1','2'],labels:{'0':'0分','1':'1分','2':'2分'},correct:'2',feedback:'A池每投入1票，您自己获得2分。'},
+    {name:'b',text:'B池：每投入1票，B小区（对方小区）每位成员的得分如何变化？',options:['-1','0','1'],labels:changes,correct:'0',feedback:'B池不会改变对方小区成员的得分。'},
+    {name:'c',text:'C池：每投入1票，B小区（对方小区）每位成员的得分如何变化？',options:['-1','0','1'],labels:changes,correct:'-1',feedback:'C池每投入1票，对方小区每位成员减少1分。'}
+  ],v=>v.a==='2'&&v.b==='0'&&v.c==='-1',(v,n)=>{psychoJS.experiment.addData('comprehension_attempts',n);psychoJS.experiment.nextEntry();});
+}
 function postChecks(){const opts=['1','2','3','4','5','6','7'];return overlayForm('最后几个问题（1=非常不认同，7=非常认同）',[{name:'fairness',text:'第一阶段的充电桩分配结果是公平的。',options:opts},{name:'conflict_check',text:'第一阶段A小区与B小区之间存在利益冲突。',options:opts},{name:'belief',text:'我相信实验中呈现的其他小区成员及其决策是真实的。',options:opts},{name:'suspicion',text:'你认为本实验主要想研究什么？'}],()=>true,v=>{for(const [k,x] of Object.entries(v))psychoJS.experiment.addData(k,x);psychoJS.experiment.nextEntry();});}
 
 let emotionPageHint;
