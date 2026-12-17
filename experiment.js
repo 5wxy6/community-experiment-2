@@ -48,8 +48,8 @@ let expInfo = {
 };
 
 // 认知框架操纵文本（模块级常量，供 Framing_Routine 使用）
-const FRAMING_TEXT_GROUP = "你与A小区的其他成员同属于一个集体。\n\n在接下来的任务中，你的每一次选择不仅涉及你个人的利益，也涉及A小区其他成员的利益。\n\n请记住：你是A小区的一员。\n\n在进行资源分配决策时，请从A小区成员的角度出发，关注整个小区的利益与得失。\n\n接下来，请带着这一视角完成后续任务。";
-const FRAMING_TEXT_INDIV = "你是A小区中一名独立的成员。\n\n在接下来的任务中，你将以个人身份进行资源分配决策，每一次选择都由你独立完成。\n\n请记住：你是一名独立的决策者。\n\n在进行资源分配决策时，请从个人的角度出发，关注你个人的利益与得失。\n\n接下来，请带着这一视角完成后续任务。";
+const FRAMING_TEXT_GROUP = "你是A小区的一员。\n\n在接下来的任务中，请将自己视为A小区这个集体的一部分，从群体成员的角度进行思考。\n\n在进行资源分配决策时，请从整个A小区的角度出发，关注群体的利益与得失。\n\n接下来，请带着这一视角完成后续任务。";
+const FRAMING_TEXT_INDIV = "你是A小区的一员。\n\n在接下来的任务中，请将自己视为A小区中一个独立的个体，从个人的角度进行思考。\n\n在进行资源分配决策时，请从你个人的角度出发，关注个人的利益与得失。\n\n接下来，请带着这一视角完成后续任务。";
 
 let PILOTING = util.getUrlParameters().has('__pilotToken');
 let currentLoop;
@@ -1035,7 +1035,7 @@ async function experimentInit() {
   text_7 = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_7',
-    text: proseLayout('【投票规则】\n\n我们采用票数兑换积分制。\n您需要决定将这20票如何分配给三个选项：\n\n选项A：每投1票，自己加2分，其他成员不加分；\n\n选项B：每投1票，自己和A小区成员各加1分，互动小区成员不加分；\n\n选项C：每投1票，自己和A小区成员各加1分，互动小区成员各减1分。\n\n注意：20票可以分配给三个选项并且须全部投出，\n三个选项投票数之和必须等于20！\n\n按空格键进入决策环节，\n您的互动对象是 B 小区。'),
+    text: proseLayout('【投票规则】\n\n接下来的投票任务中，不同选项会对你自己、A小区其他成员以及B小区成员的收益产生不同影响。具体收益变化以各选项的计分规则为准。\n\n我们采用票数兑换积分制。\n您需要决定将这20票如何分配给三个选项：\n\n选项A：每投1票，自己加2分，其他成员不加分；\n\n选项B：每投1票，自己和A小区成员各加1分，互动小区成员不加分；\n\n选项C：每投1票，自己和A小区成员各加1分，互动小区成员各减1分。\n\n注意：20票可以分配给三个选项并且须全部投出，\n三个选项投票数之和必须等于20！\n\n按空格键进入决策环节，\n您的互动对象是 B 小区。'),
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: 'height',
     pos: [0, 0], draggable: false, height: 0.025, wrapWidth: 1.06, ori: 0.0,
@@ -1077,7 +1077,7 @@ async function experimentInit() {
     text: '',
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0.0, 0.4], draggable: false, height: 0.033,  wrapWidth: 1.06, ori: 0.0,
+    pos: [0.0, 0.375], draggable: false, height: 0.027,  wrapWidth: 1.16, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     depth: -1.0 
@@ -1277,7 +1277,7 @@ async function experimentInit() {
     text: '选项A\n自己+2分\n其他人不加分',
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [-0.39, 0.12], draggable: false, height: 0.026,  wrapWidth: 0.34, ori: 0.0,
+    pos: [-0.39, 0.12], draggable: false, height: 0.023,  wrapWidth: 0.34, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     depth: -11.0 
@@ -1289,7 +1289,7 @@ async function experimentInit() {
     text: '',
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0, 0.12], draggable: false, height: 0.026,  wrapWidth: 0.34, ori: 0.0,
+    pos: [0, 0.12], draggable: false, height: 0.023,  wrapWidth: 0.34, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     depth: -12.0 
@@ -1301,7 +1301,7 @@ async function experimentInit() {
     text: '',
     font: 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif',
     units: undefined, 
-    pos: [0.39, 0.12], draggable: false, height: 0.026,  wrapWidth: 0.34, ori: 0.0,
+    pos: [0.39, 0.12], draggable: false, height: 0.023,  wrapWidth: 0.34, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('#26384b'),  opacity: undefined,
     depth: -13.0
@@ -4206,7 +4206,7 @@ function Decision_RoutineRoutineBegin(snapshot) {
     input_C.text = "";
     warning_text.text = "";
     
-    round_info.setText(round_info_text + "\n填写完成后，按空格键或点击提交。");
+    round_info.setText(round_info_text + "\n" + (is_practice ? "请熟悉投票规则。" : (String(expInfo.framing) === "2" ? "请从你个人的角度出发，完成接下来的投票任务。" : "请从整个A小区的角度出发，完成接下来的投票任务。")) + "\n每投入1票的计分规则如下；填写完成后按空格键或点击提交。");
     warning_text.setText('');
     input_A.setText('');
     input_A.refresh();
@@ -4225,8 +4225,9 @@ function Decision_RoutineRoutineBegin(snapshot) {
     // reset submit_btn to account for continued clicks & clear times on/off
     submit_btn.reset()
     submit_btn.wasClicked = false;
-    label_B.setText(label_B_text);
-    label_C.setText(label_C_text);
+    label_A.setText("选项A\n自己 +2分\nA小区其他成员 0分\nB小区成员 0分");
+    label_B.setText("选项B\n自己 +1分\nA小区其他成员 每人+1分\nB小区成员 0分");
+    label_C.setText("选项C\n自己 +1分\nA小区其他成员 每人+1分\nB小区成员 每人−1分");
     psychoJS.experiment.addData('Decision_Routine.started', globalClock.getTime());
     Decision_RoutineMaxDuration = null
     // keep track of which components have finished
@@ -4996,9 +4997,10 @@ function comprehensionCheck(){
   const changes={'-1':'减少1分','0':'保持不变','1':'增加1分'};
   return overlayForm('规则理解检验',[
     {name:'a',text:'A池：每投入1票，您自己可以获得多少分？',options:['0','1','2'],labels:{'0':'0分','1':'1分','2':'2分'},correct:'2',feedback:'A池每投入1票，您自己获得2分。'},
+    {name:'ingroup',text:'B池：每投入1票，A小区其他每位成员的得分如何变化？',options:['-1','0','1'],labels:changes,correct:'1',feedback:'B池每投入1票，A小区其他每位成员增加1分。'},
     {name:'b',text:'B池：每投入1票，B小区（对方小区）每位成员的得分如何变化？',options:['-1','0','1'],labels:changes,correct:'0',feedback:'B池不会改变对方小区成员的得分。'},
     {name:'c',text:'C池：每投入1票，B小区（对方小区）每位成员的得分如何变化？',options:['-1','0','1'],labels:changes,correct:'-1',feedback:'C池每投入1票，对方小区每位成员减少1分。'}
-  ],v=>v.a==='2'&&v.b==='0'&&v.c==='-1',(v,n)=>{psychoJS.experiment.addData('comprehension_attempts',n);psychoJS.experiment.nextEntry();});
+  ],v=>v.a==='2'&&v.ingroup==='1'&&v.b==='0'&&v.c==='-1',(v,n)=>{psychoJS.experiment.addData('comprehension_attempts',n);psychoJS.experiment.addData('program_version','v08');psychoJS.experiment.nextEntry();});
 }
 function postChecks(){const opts=['1','2','3','4','5','6','7'];return overlayForm('最后几个问题（1=非常不认同，7=非常认同）',[{name:'fairness',text:'第一阶段的充电桩分配结果是公平的。',options:opts},{name:'conflict_check',text:'第一阶段A小区与B小区之间存在利益冲突。',options:opts},{name:'belief',text:'我相信实验中呈现的其他小区成员及其决策是真实的。',options:opts},{name:'suspicion',text:'你认为本实验主要想研究什么？'}],()=>true,v=>{for(const [k,x] of Object.entries(v))psychoJS.experiment.addData(k,x);psychoJS.experiment.nextEntry();});}
 
